@@ -1,0 +1,56 @@
+# Makefile per test Arduino samples W25Q64
+# Compila test_mem.c con le funzioni Arduino integrate
+
+CC = gcc
+CFLAGS = -Wall -Wextra -g -I. -I./libs
+LDFLAGS = -lm -lpthread
+
+# Target principale
+TARGET = test_arduino_samples
+
+# Source files
+SRCS = test_arduino_samples.c libs/w25q64_driver.c libs/wav_translator.c
+
+# Object files
+OBJS = $(SRCS:.c=.o)
+
+# Build target
+$(TARGET): $(OBJS)
+	@echo "🔧 Linking $(TARGET)..."
+	$(CC) $(OBJS) -o $(TARGET) $(LDFLAGS)
+	@echo "✅ Build completed: $(TARGET)"
+
+# Compile source files
+%.o: %.c
+	@echo "🔨 Compiling $<..."
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Clean build files
+clean:
+	@echo "🧹 Cleaning build files..."
+	rm -f $(OBJS) $(TARGET)
+	@echo "✅ Clean completed"
+
+# Run test
+test: $(TARGET)
+	@echo "🧪 Running Arduino samples test..."
+	./$(TARGET)
+
+# Install dependencies (if needed)
+install-deps:
+	@echo "📦 Installing dependencies..."
+	# Add package installation commands if needed
+	@echo "✅ Dependencies ready"
+
+# Help
+help:
+	@echo "Available targets:"
+	@echo "  build     - Build the test program"
+	@echo "  test      - Build and run the test"
+	@echo "  clean     - Clean build files"
+	@echo "  help      - Show this help"
+
+.PHONY: clean test install-deps help
+
+# Default target
+all: $(TARGET)

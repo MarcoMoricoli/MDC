@@ -1,0 +1,100 @@
+# Makefile for W25Q64 Flash Memory Test
+# Author: MDC Development Team
+# Date: 2025.09.23
+
+# Cross-compilation toolchain
+CROSS_COMPILE ?= arm-linux-gnueabihf-
+
+# Compiler and tools
+CC = $(CROSS_COMPILE)gcc
+OBJDUMP = $(CROSS_COMPILE)objdump
+SIZE = $(CROSS_COMPILE)size
+
+# Compiler flags
+CFLAGS = -Wall -Wextra -O2 -std=c99
+CFLAGS += -I./libs
+CFLAGS += -DDEBUG
+
+# Linker flags
+LDFLAGS = -lm -lpthread -lrt
+
+# Source files
+TEST_SOURCES = test_mem.c
+LIB_SOURCES = libs/w25q64_driver.c libs/w25q64_hardware.c libs/wav_translator.c
+
+# Object files
+TEST_OBJECTS = $(TEST_SOURCES:.c=.o)
+LIB_OBJECTS = $(LIB_SOURCES:.c=.o)
+ALL_OBJECTS = $(TEST_OBJECTS) $(LIB_OBJECTS)
+
+# Target executable
+TARGET = test_mem
+
+# Default target
+all: $(TARGET)
+
+# Build test executable
+$(TARGET): $(ALL_OBJECTS)
+	@echo "🔗 Linking $@..."
+	$(CC) $(ALL_OBJECTS) -o $@ $(LDFLAGS)
+	@echo "✅ Build complete: $@"
+	$(SIZE) $@
+
+# Compile source files
+%.o: %.c
+	@echo "🔧 Compiling $<..."
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Clean build artifacts
+clean:
+	@echo "🧹 Cleaning build artifacts..."
+	rm -f $(ALL_OBJECTS) $(TARGET)
+	@echo "✅ Clean complete"
+
+# Run the test (requires hardware)
+test: $(TARGET)
+	@echo "🚀 Running W25Q64 flash memory test..."
+	sudo ./$(TARGET)
+
+# Show help
+help:
+	@echo "W25Q64 Flash Memory Test Makefile"
+	@echo "================================="
+	@echo "Targets:"
+	@echo "  all     - Build test executable (default)"
+	@echo "  clean   - Remove build artifacts"
+	@echo "  test    - Build and run test (requires hardware)"
+	@echo "  help    - Show this help message"
+	@echo ""
+	@echo "Environment Variables:"
+	@echo "  CROSS_COMPILE - Cross-compilation prefix (default: arm-linux-gnueabihf-)"
+
+# Install dependencies (Ubuntu/Debian)
+install-deps:
+	@echo "📦 Installing cross-compilation toolchain..."
+	sudo apt-get update
+	sudo apt-get install -y gcc-arm-linux-gnueabihf build-essential
+
+# Debug build with extra symbols
+debug: CFLAGS += -g -DDEBUG_VERBOSE
+debug: $(TARGET)
+	@echo "🐛 Debug build complete"
+
+# Release build with optimizations
+release: CFLAGS += -O3 -DNDEBUG
+release: $(TARGET)
+	@echo "🚀 Release build complete"
+
+# Assembly output for analysis
+asm: $(TEST_SOURCES) $(LIB_SOURCES)
+	@echo "🔍 Generating assembly output..."
+	$(CC) $(CFLAGS) -S $(TEST_SOURCES) $(LIB_SOURCES)
+	@echo "✅ Assembly files generated"
+
+# Object dump for analysis
+objdump: $(TARGET)
+	@echo "🔍 Generating object dump..."
+	$(OBJDUMP) -d $(TARGET) > $(TARGET).asm
+	@echo "✅ Object dump saved to $(TARGET).asm"
+
+.PHONY: all clean test help install-deps debug release asm objdump

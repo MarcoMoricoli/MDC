@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<preferences>
+ <debug showDebugMenu="0" />
+ <systemtable filter="All Interfaces">
+  <columns>
+   <connections preferredWidth="191" />
+   <irq preferredWidth="63" />
+   <name preferredWidth="213" />
+   <description preferredWidth="407" />
+   <inputclock preferredWidth="230" />
+   <export preferredWidth="319" />
+  </columns>
+ </systemtable>
+ <library expandedCategories="Project,Library" />
+ <window width="1918" height="1017" x="1" y="0" />
+</preferences>

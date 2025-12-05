@@ -1,0 +1,153 @@
+{
+	"partitions" : [
+		{
+			"name" : "Top",
+			"pins" : [
+				{
+					"name" : "LED[0]",
+					"strict" : false
+				},
+				{
+					"name" : "W25Q64_CLK",
+					"strict" : false
+				},
+				{
+					"name" : "PCM5102_MU",
+					"strict" : false
+				},
+				{
+					"name" : "PCM5102_MCK",
+					"strict" : false
+				},
+				{
+					"name" : "PCM5102_WSEL",
+					"strict" : false
+				},
+				{
+					"name" : "PCM5102_BCK",
+					"strict" : false
+				},
+				{
+					"name" : "PCM5102_DIN",
+					"strict" : false
+				},
+				{
+					"name" : "W25Q64_CS0",
+					"strict" : false
+				},
+				{
+					"name" : "W25Q64_CS1",
+					"strict" : false
+				},
+				{
+					"name" : "PCM5102_FIL",
+					"strict" : false
+				},
+				{
+					"name" : "PCM5102_DE",
+					"strict" : false
+				},
+				{
+					"name" : "PCM5102_FM",
+					"strict" : false
+				},
+				{
+					"name" : "W25Q64_IO0",
+					"strict" : false
+				},
+				{
+					"name" : "W25Q64_IO3",
+					"strict" : false
+				},
+				{
+					"name" : "W25Q64_IO2",
+					"strict" : false
+				},
+				{
+					"name" : "W25Q64_IO1",
+					"strict" : false
+				},
+				{
+					"name" : "FDC2112_SCL",
+					"strict" : false
+				},
+				{
+					"name" : "SSD1306_SDA",
+					"strict" : false
+				},
+				{
+					"name" : "FDC2112_SDA",
+					"strict" : false
+				},
+				{
+					"name" : "SSD1306_SCL",
+					"strict" : false
+				},
+				{
+					"name" : "FPGA_CLK1_50",
+					"strict" : false
+				},
+				{
+					"name" : "KEY_LAd",
+					"strict" : false
+				},
+				{
+					"name" : "KEY_SI",
+					"strict" : false
+				},
+				{
+					"name" : "KEY_SOLd",
+					"strict" : false
+				},
+				{
+					"name" : "SW_SEL_MODE",
+					"strict" : false
+				},
+				{
+					"name" : "SW_SEL_WAVE_0",
+					"strict" : false
+				},
+				{
+					"name" : "SW_SEL_WAVE_1",
+					"strict" : false
+				},
+				{
+					"name" : "KEY_DO",
+					"strict" : false
+				},
+				{
+					"name" : "KEY_DOd",
+					"strict" : false
+				},
+				{
+					"name" : "KEY_RE",
+					"strict" : false
+				},
+				{
+					"name" : "KEY_MI",
+					"strict" : false
+				},
+				{
+					"name" : "KEY_FA",
+					"strict" : false
+				},
+				{
+					"name" : "KEY_REd",
+					"strict" : false
+				},
+				{
+					"name" : "KEY_SOL",
+					"strict" : false
+				},
+				{
+					"name" : "KEY_LA",
+					"strict" : false
+				},
+				{
+					"name" : "KEY_FAd",
+					"strict" : false
+				}
+			]
+		}
+	]
+}

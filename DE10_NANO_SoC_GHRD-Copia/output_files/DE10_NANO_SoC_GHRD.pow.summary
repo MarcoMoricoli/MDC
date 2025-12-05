@@ -1,0 +1,12 @@
+Power Analyzer Status : Successful - Wed Sep 24 12:19:14 2025
+Quartus Prime Version : 18.1.0 Build 625 09/12/2018 SJ Lite Edition
+Revision Name : DE10_NANO_SoC_GHRD
+Top-level Entity Name : DE10_NANO_SoC_GHRD
+Family : Cyclone V
+Device : 5CSEBA6U23I7
+Power Models : Final
+Total Thermal Power Dissipation : 544.39 mW
+Core Dynamic Thermal Power Dissipation : 88.62 mW
+Core Static Thermal Power Dissipation : 417.12 mW
+I/O Thermal Power Dissipation : 38.65 mW
+Power Estimation Confidence : Low: user provided insufficient toggle rate data
